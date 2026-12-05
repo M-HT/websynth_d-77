@@ -27,8 +27,14 @@
 #endif
 
 #ifdef _WIN32
+#if defined(UNICODE) && !defined(_UNICODE)
+#define _UNICODE UNICODE
+#elif defined(_UNICODE) && !defined(UNICODE)
+#define UNICODE _UNICODE
+#endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <tchar.h>
 #include <stdint.h>
 #include <stdio.h>
 #if !defined(IMAGE_SIZEOF_BASE_RELOCATION)
@@ -1726,7 +1732,7 @@ void *load_library_32bit(const char *libpath)
     if (sizeof(void *) != 8) return NULL;
 
     // open file
-    file = CreateFile(libpath, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    file = CreateFile((const _TCHAR *)libpath, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
     if (file == INVALID_HANDLE_VALUE) return NULL;
 
     if (!GetFileSizeEx(file, &fsize) || fsize.QuadPart < (LONGLONG)(sizeof(IMAGE_DOS_HEADER) + sizeof(IMAGE_NT_HEADERS64))) // error getting size or file is smaller than headers
