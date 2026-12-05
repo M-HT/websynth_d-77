@@ -902,21 +902,21 @@ static void usage(const char *progname)
 #ifdef INDIRECT_64BIT
         "  -b PATH  Library path (path to d77_lib.so)\n"
 #endif
-        "  -f NUM   Frequency (22050/44100 Hz)\n"
-        "  -p NUM   Polyphony (8-256)\n"
-        "  -m NUM   Master volume (0-200)\n"
-        "  -r NUM   Reverb effect (0=off, 1=on)\n"
-        "  -c NUM   Chorus effect (0=off, 1=on)\n"
-        "  -l NUM   Cpu load (20-85)\n"
+        "  -f NUM   Frequency (22050/44100 Hz [default=44100])\n"
+        "  -p NUM   Polyphony (8-256 [default=256])\n"
+        "  -m NUM   Master volume (0-200 [default=100])\n"
+        "  -r NUM   Reverb effect (0=off, 1=on [default])\n"
+        "  -c NUM   Chorus effect (0=off, 1=on [default])\n"
+        "  -l NUM   Cpu load (20-85 [default=60])\n"
         "  -d       Daemonize\n"
         "  -h       Help\n"
         "Advanced parameters:\n"
-        "  -aRevAdj NUM     (0-200)\n"
-        "  -aChoAdj NUM     (0-200)\n"
-        "  -aOutLev NUM     (0-200)\n"
-        "  -aRevFb NUM      (0-200)\n"
-        "  -aRevDrm NUM     (0-200)\n"
-        "  -aResoUpAdj NUM  (0-100)\n",
+        "  -aRevAdj NUM     (0-200 [default=95])\n"
+        "  -aChoAdj NUM     (0-200 [default=70])\n"
+        "  -aOutLev NUM     (0-200 [default=110])\n"
+        "  -aRevFb NUM      (0-200 [default=95])\n"
+        "  -aRevDrm NUM     (0-200 [default=80])\n"
+        "  -aResoUpAdj NUM  (0-100 [default=40])\n",
         basename,
         progname
     );
@@ -930,7 +930,7 @@ static void read_arguments(int argc, char *argv[])
 
     // default settings from .ini file
     d77_settings.dwSamplingFreq = 44100;
-    d77_settings.dwPolyphony = 64;
+    d77_settings.dwPolyphony = 256;
     d77_settings.dwCpuLoadL = 60;
     d77_settings.dwCpuLoadH = 90;
     d77_settings.dwRevSw = 1;
@@ -990,7 +990,7 @@ static void read_arguments(int argc, char *argv[])
                     {
                         i++;
                         j = atoi(argv[i]);
-                        if (j >= 0)
+                        if (j >= 8 && j <= 256)
                         {
                             d77_settings.dwPolyphony = j;
                         }
